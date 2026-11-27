@@ -1,6 +1,6 @@
-# PHP 8.3 (v8.3.36) + Nginx (Multi-Architecture: ARM64 & AMD64)
+# PHP 8.3 (v8.3.37) + Nginx (Multi-Architecture: ARM64 & AMD64)
 
-Docker image all-in-one yang menggabungkan **PHP 8.3.36-FPM** dan **Nginx** dalam 1 container, dikelola menggunakan **Supervisor**. Image ini mendukung arsitektur multi-platform (**ARM64** seperti Apple Silicon / Raspberry Pi / AWS Graviton dan **AMD64/x86_64** untuk PC/Server standar), serta otomatis dibuild dan dipublish ke **GitHub Container Registry (GHCR)** setiap kali Anda melakukan `git push` ke GitHub.
+Docker image all-in-one yang menggabungkan **PHP 8.3.37-FPM** dan **Nginx** dalam 1 container, dikelola menggunakan **Supervisor**. Image ini mendukung arsitektur multi-platform (**ARM64** seperti Apple Silicon / Raspberry Pi / AWS Graviton dan **AMD64/x86_64** untuk PC/Server standar), serta otomatis dibuild dan dipublish ke **GitHub Container Registry (GHCR)** setiap kali Anda melakukan `git push` ke GitHub.
 
 ---
 
@@ -68,10 +68,10 @@ Image akan otomatis dibuild dan dipush ketika:
 3. Anda menekan tombol **"Run workflow"** secara manual di tab **Actions** di GitHub.
 
 ### Format Tag Image di GHCR:
-- `ghcr.io/<username>/<repo-name>:latest` (saat push ke branch utama)
-- `ghcr.io/<username>/<repo-name>:<branch-name>`
-- `ghcr.io/<username>/<repo-name>:<version>` (saat push tag semver seperti `v1.0.0`)
-- `ghcr.io/<username>/<repo-name>:<git-sha>` (sha commit)
+- `ghcr.io/vuelo14/php-nginx:latest` (saat push ke branch utama)
+- `ghcr.io/vuelo14/php-nginx:<branch-name>`
+- `ghcr.io/vuelo14/php-nginx:<version>` (saat push tag semver seperti `v1.0.0`)
+- `ghcr.io/vuelo14/php-nginx:<git-sha>` (sha commit)
 
 ---
 
@@ -168,5 +168,5 @@ docker run -d \
   -v $(pwd):/var/www/html \
   -e DOCUMENT_ROOT=/var/www/html/public \
   -e ENABLE_WORKER=true \
-  ghcr.io/<username>/<repo-name>:latest
+  ghcr.io/vuelo14/php-nginx:latest
 ```
